@@ -11,3 +11,8 @@ using open_host = bool (*)(const char*);
 [[nodiscard]] launch_result open_external(std::string_view target, open_host host = nullptr);
 
 }
+
+#include <filesystem>
+namespace pshon::platform {
+[[nodiscard]] std::filesystem::path executable_path();
+}

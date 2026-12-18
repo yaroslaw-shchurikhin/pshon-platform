@@ -58,3 +58,7 @@ TEST_CASE("Windows uses wide open and the ShellExecute threshold") {
   CHECK(pshon::platform::detail::open_shell(path, fake_open) == launch_result::accepted);
 }
 #endif
+
+TEST_CASE("executable exists") {
+    CHECK(std::filesystem::is_regular_file(executable_path()));
+}

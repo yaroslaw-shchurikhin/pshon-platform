@@ -9,3 +9,5 @@ Include `<pshon/platform/open.hpp>`. Use namespace `pshon::platform`.
 Use a thread suitable for the host or shell. The caller manages COM initialization, scheduling and callback synchronization. Dispatch can block. No shared mutable state.
 
 Optional desktop.hpp requires a host SDL3 dependency on macOS, Linux and Windows. Call on the main thread. data_directory(id) creates the SDL preferences folder, clipboard() copies text, and system_name() borrows SDL platform text. Empty values can indicate failure. Use SDL_GetError immediately. Tray, startup, process supervision and crash handlers remain host responsibilities.
+
+open.hpp executable_path returns the native executable path on Windows, macOS and Linux with procfs. Empty indicates failure. Symlinks may remain. data_directory accepts an optional second SDL organization name to preserve existing locations.
