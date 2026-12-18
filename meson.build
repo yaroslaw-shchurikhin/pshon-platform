@@ -4,6 +4,7 @@ inc = include_directories('include')
 deps = []
 if host_machine.system() == 'windows' and get_option('shell')
   deps += meson.get_compiler('cpp').find_library('shell32')
+  deps += meson.get_compiler('cpp').find_library('advapi32')
 endif
 lib = static_library('pshon-platform', 'src/open.cpp', include_directories : inc,
   cpp_args : deps.length() > 0 ? ['-DPSHON_WINDOWS_SHELL'] : [], dependencies : deps)

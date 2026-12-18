@@ -62,3 +62,21 @@ TEST_CASE("Windows uses wide open and the ShellExecute threshold") {
 TEST_CASE("executable exists") {
     CHECK(std::filesystem::is_regular_file(executable_path()));
 }
+
+#ifdef _WIN32
+#include <pshon/platform/windows.hpp>
+TEST_CASE("instance lifetime and invalid shell arguments") {
+    using namespace pshon::platform::win32;
+    auto name = L"Local\\sdk-test-" + std::to_wstring(GetCurrentProcessId());
+    {
+        single_instance_t first(name.c_str());
+        single_instance_t second(name.c_str());
+        CHECK(first.is_first());
+        CHECK_FALSE(second.is_first());
+    }
+    single_instance_t again(name.c_str());
+    CHECK(again.is_first());
+    CHECK(launch(L"", L"", L"") == ERROR_INVALID_PARAMETER);
+    CHECK(set_startup(nullptr, nullptr).error == ERROR_INVALID_PARAMETER);
+}
+#endif
